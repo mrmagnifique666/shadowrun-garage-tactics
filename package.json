@@ -1,0 +1,9 @@
+{
+  "name": "shadowrun-garage-tactics",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

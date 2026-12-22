@@ -1,0 +1,6 @@
+node_modules/
+.task-plan-temp/
+task_plan.md
+findings.md
+progress.md
+.DS_Store

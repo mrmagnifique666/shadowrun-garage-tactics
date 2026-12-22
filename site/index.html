@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1114">
+  <meta name="description" content="A standalone, single-player turn-based cyberpunk garage run.">
+  <title>Garage Run // Shadowrun fan game</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">G<span>9</span></div>
+        <div><div class="eyebrow">AN UNOFFICIAL FAN GAME</div><h1>GARAGE <em>RUN</em></h1></div>
+      </div>
+      <div class="top-status">
+        <span class="live-dot"></span><span>SAFEHOUSE LINK</span>
+        <b id="contractChip">CONTRACT 01</b>
+        <b id="turnChip">TURN 01</b>
+      </div>
+      <div class="top-controls">
+        <span class="yen">¥ <strong id="credits">650</strong></span>
+        <button class="small-btn" id="saveBtn" title="Save to this browser">SAVE</button>
+        <button class="small-btn danger" id="newRunBtn" title="Start a new run">NEW RUN</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel crew-panel">
+        <div class="panel-title"><span>01 // CREW</span><span class="tiny-led">● READY</span></div>
+        <div id="crewList" class="crew-list"></div>
+        <div class="crew-note"><span class="note-icon">⌘</span><span>Select a runner, then spend AP on movement, fire or a class ability.</span></div>
+        <div class="status-strip"><span>LOCAL SAVE</span><strong id="saveStatus">AUTO</strong></div>
+      </aside>
+
+      <section class="board-column">
+        <div class="board-heading">
+          <div><span class="eyebrow" id="locationLabel">THE SAFEHOUSE</span><h2 id="missionTitle">01 / GARAGE BREACH</h2></div>
+          <div class="board-meta"><span>GRID <b>16 × 9</b></span><span>LINK <b class="teal">SECURE</b></span></div>
+        </div>
+        <div class="board-frame">
+          <div id="board" class="board" aria-label="Tactical garage map">
+            <img class="scene" src="./assets/garage.jpg" alt="Industrial garage with a vehicle lift and a rotorcraft">
+            <div class="scene-shade"></div>
+            <div id="grid" class="grid" aria-label="Tactical movement grid"></div>
+            <div id="tokens" class="tokens"></div>
+            <div class="map-stamp">GARAGE 09 <span>•</span> GATINEAU SPRAWL</div>
+            <div class="coord-readout" id="coordReadout">GRID // READY</div>
+          </div>
+        </div>
+        <div class="board-footer">
+          <div class="legend"><span><i class="legend-dot crew-dot"></i> CREW</span><span><i class="legend-dot enemy-dot"></i> HOSTILE</span><span><i class="legend-tile"></i> COVER / OBSTACLE</span></div>
+          <div id="gameMessage" class="game-message">Select an operative. The first guard is in range.</div>
+        </div>
+      </section>
+
+      <aside class="panel intel-panel">
+        <div class="panel-title"><span>02 // OPERATIONS</span><span class="tiny-led amber">● ENCRYPTED</span></div>
+        <nav class="tabs" aria-label="Operations tabs">
+          <button class="tab active" data-tab="brief">BRIEF</button>
+          <button class="tab" data-tab="loadout">GEAR</button>
+          <button class="tab" data-tab="look">LOOK</button>
+        </nav>
+        <div id="intelContent" class="intel-content"></div>
+        <div class="intel-bottom"><span>FIELD COMMS</span><strong>CHANNEL 09 / CLEAN</strong></div>
+      </aside>
+    </main>
+
+    <footer class="actionbar">
+      <div class="active-operative" id="activeOperative"></div>
+      <div class="action-buttons">
+        <button class="action-btn" data-mode="move"><span>↗</span><b>MOVE</b><small>1 AP / 3 tiles</small></button>
+        <button class="action-btn" data-mode="attack"><span>⌖</span><b>FIRE</b><small>1 AP / weapon range</small></button>
+        <button class="action-btn ability-btn" data-mode="ability"><span>✦</span><b>ABILITY</b><small>2 AP / class skill</small></button>
+        <button class="action-btn" id="reloadBtn"><span>↻</span><b>RELOAD</b><small>1 AP / full mag</small></button>
+      </div>
+      <button class="end-turn" id="endTurnBtn"><span>⏭</span><b>END TURN</b><small>HOSTILES MOVE</small></button>
+    </footer>
+    <div id="modalRoot"></div>
+    <div class="disclaimer">Unofficial fan-made tactical RPG. Not affiliated with or endorsed by Shadowrun or its rights holders.</div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
